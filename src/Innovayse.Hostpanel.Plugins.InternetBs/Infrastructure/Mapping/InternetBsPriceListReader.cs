@@ -108,7 +108,11 @@ internal static class InternetBsPriceListReader
             if (!int.TryParse(period.Name, NumberStyles.None, CultureInfo.InvariantCulture, out var years)
                 || years < InternetBsLimits.MinYears
                 || period.Value.ValueKind != JsonValueKind.String
-                || !decimal.TryParse(period.Value.GetString(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var price))
+                || !decimal.TryParse(
+                    period.Value.GetString(),
+                    NumberStyles.AllowDecimalPoint,
+                    CultureInfo.InvariantCulture,
+                    out var price))
             {
                 throw answer.Unexpected("a price of the price list is not a number");
             }

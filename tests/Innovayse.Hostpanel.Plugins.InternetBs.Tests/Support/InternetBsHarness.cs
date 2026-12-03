@@ -33,11 +33,20 @@ internal sealed class InternetBsHarness
         Server = new FakeInternetBsServer(ApiKey, Password);
         Logger = new RecordingLogger<InternetBsRegistrarPlugin>();
         Plugin = new InternetBsRegistrarPlugin(
-            new ConfigurationBuilder().AddInMemoryCollection(settings ?? new Dictionary<string, string?>()).Build(),
+            new ConfigurationBuilder().AddInMemoryCollection(Saved(settings)).Build(),
             Logger,
             new FakeTransport(Server),
             Deadline,
             Time);
+    }
+
+    /// <summary>Keys the saved settings the way the host stores them, <c>integration:{plugin id}:{key}</c>.</summary>
+    /// <param name="settings">The settings by their field keys, or null for none.</param>
+    /// <returns>The settings by their configuration keys.</returns>
+    private static Dictionary<string, string?> Saved(IReadOnlyDictionary<string, string?>? settings)
+    {
+        return (settings ?? new Dictionary<string, string?>())
+            .ToDictionary(pair => "integration:" + InternetBsRegistrarPlugin.PluginId + ":" + pair.Key, pair => pair.Value);
     }
 
     /// <summary>Gets the clock of the plugin, which shows <see cref="Now"/> until a test advances it.</summary>

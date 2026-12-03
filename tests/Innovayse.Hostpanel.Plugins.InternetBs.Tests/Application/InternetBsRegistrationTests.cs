@@ -289,7 +289,8 @@ public sealed class InternetBsRegistrationTests
     public async Task RegisterAsync_UnformattablePhone_RefusedBeforeAnythingIsSent(string phone)
     {
         var harness = new InternetBsHarness();
-        var context = InternetBsHarness.Registration(Name) with { Contact = FakeContacts.Registrant with { Phone = phone } };
+        var context = InternetBsHarness.Registration(Name)
+            with { Contact = FakeContacts.Registrant with { Phone = phone } };
 
         var result = await harness.Plugin.RegisterAsync(context, CancellationToken.None);
 
