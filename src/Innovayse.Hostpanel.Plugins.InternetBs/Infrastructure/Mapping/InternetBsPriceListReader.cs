@@ -105,14 +105,10 @@ internal static class InternetBsPriceListReader
 
         foreach (var period in periods.EnumerateObject())
         {
-            var yearsRead = int.TryParse(period.Name, NumberStyles.None, CultureInfo.InvariantCulture, out var years);
-            var priceRead = period.Value.ValueKind == JsonValueKind.String
-                && decimal.TryParse(
-                    period.Value.GetString(),
-                    NumberStyles.AllowDecimalPoint,
-                    CultureInfo.InvariantCulture,
-                    out var price);
-            if (!yearsRead || !priceRead || years < InternetBsLimits.MinYears)
+            if (!int.TryParse(period.Name, NumberStyles.None, CultureInfo.InvariantCulture, out var years)
+                || years < InternetBsLimits.MinYears
+                || period.Value.ValueKind != JsonValueKind.String
+                || !decimal.TryParse(period.Value.GetString(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var price))
             {
                 throw answer.Unexpected("a price of the price list is not a number");
             }
