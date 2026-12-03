@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Innovayse.Hostpanel.Plugins.InternetBs</AssemblyName>
+    <RootNamespace>Innovayse.Hostpanel.Plugins.InternetBs</RootNamespace>
+    <Version>1.0.0</Version>
+    <Description>Internet.bs domain registrar plugin for Hostpanel: availability, TLD prices, registration, transfer, renewal, nameservers, lock, privacy, authorization code, contacts, DNS records and e-mail forwarding.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ExcludeAssets="runtime" keeps the SDK assembly out of the plugin's own output: the host already loads it, and a
+         second copy breaks every cast (the host refuses such a package). -->
+    <PackageReference Include="Hostpanel.Sdk" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Innovayse.Hostpanel.Plugins.InternetBs.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
