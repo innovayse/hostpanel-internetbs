@@ -35,7 +35,8 @@ internal sealed record InternetBsRoleContacts(
 
     /// <summary>
     /// Tells whether every contact has what the registration command of the test environment refused to go without: a
-    /// first and a last name, an e-mail address and a two letter country, and also a phone number in the +CC.NNNN form, a street, a city and a
+    /// first and a last name, an e-mail address and a two letter country, and also a
+    /// phone number in the +CC.NNNN form, a street, a city and a
     /// postal code, which a postal address needs.
     /// </summary>
     /// <returns>True when all four contacts are complete.</returns>

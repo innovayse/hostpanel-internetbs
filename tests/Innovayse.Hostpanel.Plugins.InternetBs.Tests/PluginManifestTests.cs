@@ -86,8 +86,8 @@ public sealed class PluginManifestTests
     }
 
     /// <summary>
-    /// The plugin uses members of the SDK 3.19.0 contract (<c>RegistrarContact.PhoneNumber</c>), so it asks for host 0.12.0,
-    /// the first release that ships them, and names the SDK it is built on.
+    /// The plugin uses members of the SDK 3.19.0 contract (<c>RegistrarContact.PhoneNumber</c>), so it asks for host
+    /// 0.12.0, the first release that ships them, and names the SDK it is built on.
     /// </summary>
     [Fact]
     public void Manifest_AsksForAHostThatKnowsTheMembers()

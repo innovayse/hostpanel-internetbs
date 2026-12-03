@@ -46,7 +46,9 @@ internal sealed class InternetBsHarness
     private static Dictionary<string, string?> Saved(IReadOnlyDictionary<string, string?>? settings)
     {
         return (settings ?? new Dictionary<string, string?>())
-            .ToDictionary(pair => "integration:" + InternetBsRegistrarPlugin.PluginId + ":" + pair.Key, pair => pair.Value);
+            .ToDictionary(
+                pair => "integration:" + InternetBsRegistrarPlugin.PluginId + ":" + pair.Key,
+                pair => pair.Value);
     }
 
     /// <summary>Gets the clock of the plugin, which shows <see cref="Now"/> until a test advances it.</summary>
