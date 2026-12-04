@@ -56,11 +56,11 @@ jobs:
           cp "$out/Innovayse.Hostpanel.Plugins.InternetBs.dll" dist/internetbs/
           cp "$PROJECT_DIR/plugin.json" dist/internetbs/
           cp CHANGELOG.md dist/internetbs/
-          # The listing icon and the screenshots are added here, with their count, when the official artwork is in
-          # the repository (see the README).
+          mkdir -p dist/internetbs/assets
+          cp "$PROJECT_DIR/assets/icon.png" dist/internetbs/assets/
           count=$(find dist/internetbs -type f | wc -l)
-          if [ "$count" -ne 3 ]; then
-            echo "Expected the assembly, the manifest and the changelog only, found $count files."
+          if [ "$count" -ne 4 ]; then
+            echo "Expected the assembly, the manifest, the changelog and the icon only, found $count files."
             exit 1
           fi
           if [ -e "$out/Hostpanel.Sdk.dll" ]; then
