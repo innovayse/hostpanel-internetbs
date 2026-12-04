@@ -190,6 +190,6 @@ Run them in a container. Read `rules/` before changing anything. Releases are de
 
 ## Brand assets
 
-The listing icon and the marketplace screenshots are not in the repository yet. Add the official square Internet.bs icon
-as `src/Innovayse.Hostpanel.Plugins.InternetBs/assets/icon.png` (with `"icon": "assets/icon.png"` in `plugin.json` and
-the copy step in both workflows), and the screenshots under `screenshots/`, before the first release.
+The listing icon is the official square Internet.bs icon from the vendor's website,
+`src/Innovayse.Hostpanel.Plugins.InternetBs/assets/icon.png` (named by `"icon"` in `plugin.json` and copied into the
+package by both workflows). The marketplace screenshots are not in the repository yet.
